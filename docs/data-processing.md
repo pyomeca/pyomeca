@@ -78,6 +78,23 @@ Pyomeca implements convenient and flexible functions to detect onsets and outlie
     === "FFT"
         <div class="template">/api/dataarray_accessor/#pyomeca.dataarray_accessor.DataArrayAccessor.fft</div>
 
+### Marker speed from a C3D file
+
+Use `sel(channel=...)` with the marker label as it appears in `markers.channel`. The `time` coordinate from `Markers.from_c3d()` is in seconds. Differentiate over `time` to obtain the velocity components, then take the norm over `axis` to obtain speed. The norm ignores the homogeneous `ones` coordinate.
+
+The bundled example stores positions in millimetres, so the code divides by 1000 to produce speed in metres per second. Check `markers.attrs["units"]` before converting other recordings. Run the example from the root of the Pyomeca repository. [Example C3D file](https://github.com/pyomeca/pyomeca/blob/master/tests/data/markers_analogs.c3d)
+
+```python
+from pyomeca import Markers
+
+markers = Markers.from_c3d("tests/data/markers_analogs.c3d")
+position = markers.sel(channel="Daphnee:CLAV_post") / 1000
+velocity = position.differentiate("time")
+speed = velocity.meca.norm(dim="axis")
+```
+
+`speed` is a one-dimensional DataArray with a `time` coordinate. Use `speed.to_numpy().reshape(-1, 1)` if the next step needs a NumPy column vector.
+
 ## File output
 
 While the [netcdf format](http://pyomeca.github.io/getting-started/#file-io) is the preferred file format for saving or sharing data structures, Pyomeca also supports writting csv and matlab files.
