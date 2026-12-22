@@ -12,7 +12,6 @@ SEQ = (
     + ["zyzz"]
     + ["zxz"]
 )
-SEQ = [s for s in SEQ if s not in ["yxz"]]
 EPSILON = 1e-12
 ANGLES = Angles(np.random.rand(4, 1, 100))
 
@@ -27,6 +26,19 @@ def test_euler2rot_rot2euleur(seq, angles=ANGLES, epsilon=EPSILON):
     a = Angles.from_rototrans(rt=r, angle_sequence=seq)
 
     np.testing.assert_array_less((a - angles_to_test).meca.abs().sum(), epsilon)
+
+
+def test_zyzz_does_not_change_the_input():
+    angles = Angles(np.random.rand(3, 1, 10))
+    expected = angles.values.copy()
+    Rototrans.from_euler_angles(angles=angles, angle_sequence="zyzz")
+    np.testing.assert_array_equal(angles.values, expected)
+
+
+def test_unknown_angle_sequence():
+    rt = Rototrans.from_euler_angles(Angles(np.random.rand(3, 1, 10)), "xyx")
+    with pytest.raises(ValueError):
+        Angles.from_rototrans(rt, "xyx")
 
 
 def test_construct_rt():
