@@ -26,6 +26,7 @@ def rototrans_from_euler_angles(
 
     # Convert special zyzz angle sequence to zyz
     if angle_sequence == "zyzz":
+        angles = angles.copy()
         angles[2, :, :] -= angles[0, :, :]
         angle_sequence = "zyz"
 
