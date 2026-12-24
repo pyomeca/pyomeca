@@ -60,9 +60,6 @@ def angles_from_rototrans(
         angles[0, :, :] = np.arctan2(rt[1, 2, :], rt[0, 2, :])
         angles[1, :, :] = np.arccos(rt[2, 2, :])
         angles[2, :, :] = np.arctan2(rt[2, 1, :], -rt[2, 0, :])
-        if angle_sequence == "zyzz":
-            # the last angle also includes the first rotation
-            angles[2, :, :] += angles[0, :, :]
     elif angle_sequence == "zyx":
         angles[2, :, :] = np.arctan2(rt[2, 1, :], rt[2, 2, :])
         angles[1, :, :] = np.arcsin(-rt[2, 0, :])
@@ -76,5 +73,9 @@ def angles_from_rototrans(
             "angle_sequence must be a permutation of axes (e.g. 'xyz', 'yzx', ...), "
             f"'zyz', 'zxz' or 'zyzz'. You have provided '{angle_sequence}'"
         )
+
+    if angle_sequence == "zyzz":
+        # the last angle also includes the first rotation
+        angles[2, :, :] += angles[0, :, :]
 
     return angles
