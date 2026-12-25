@@ -6,6 +6,7 @@ import pytest
 import xarray as xr
 from scipy.io import loadmat
 
+from pyomeca import Angles
 from tests._constants import ANALOGS_DATA, MARKERS_DATA
 
 
@@ -41,3 +42,12 @@ def test_write_matlab(data: xr.DataArray):
     newly_created_file = loadmat(temp_filename)["data"]
     np.testing.assert_array_equal(data, newly_created_file)
     temp_filename.unlink()
+
+
+def test_wide_dataframe_without_channel_names():
+    angles = Angles(np.arange(12).reshape(3, 2, 2))
+
+    df = angles.meca.to_wide_dataframe()
+
+    assert list(df.columns) == ["0_0", "0_1", "1_0", "1_1", "2_0", "2_1"]
+    np.testing.assert_array_equal(df["1_0"], [4, 5])
