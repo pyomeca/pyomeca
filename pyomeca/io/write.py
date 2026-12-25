@@ -9,7 +9,7 @@ from scipy.io import savemat
 def to_wide_dataframe(array: xr.DataArray) -> pd.DataFrame:
     if array.ndim > 2:
         df = array.to_series().unstack().T
-        df.columns = ["_".join(col).strip() for col in df.columns]
+        df.columns = ["_".join(map(str, col)).strip() for col in df.columns]
         return df
     return array.to_series().unstack().T
 
