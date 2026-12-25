@@ -136,9 +136,7 @@ def read_csv_or_excel(
 
     attrs = attrs if attrs else {}
     if "rate" in attrs and time is None:
-        time = np.arange(
-            start=0, stop=data.shape[-1] / attrs["rate"], step=1 / attrs["rate"]
-        )
+        time = np.arange(data.shape[-1]) / attrs["rate"]
     return caller(data, channels, time, attrs=attrs)
 
 
