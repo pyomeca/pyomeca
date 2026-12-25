@@ -189,3 +189,14 @@ def test_read_xlsx():
         Analogs.from_excel(**{**analogs_csv_kwargs, **dict(filename=ANALOGS_XLSX)}),
         **EXPECTED_VALUES[61],
     )
+
+
+def test_csv_time_from_rate(tmp_path):
+    path = tmp_path / "analogs.csv"
+    path.write_text("a\n" + "1\n" * 7)
+
+    data = Analogs.from_csv(path, header=0, attrs={"rate": 100})
+
+    np.testing.assert_array_almost_equal(
+        data.time, [0, 0.01, 0.02, 0.03, 0.04, 0.05, 0.06]
+    )
