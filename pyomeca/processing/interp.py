@@ -19,7 +19,7 @@ def time_normalize(
                 array["time"].shape[0],
             )
         else:
-            first_last_time = (array.time[0], array.time[-1])
+            first_last_time = (array.time.values[0], array.time.values[-1])
         time_vector = np.linspace(first_last_time[0], first_last_time[1], n_frames)
     return array.interp(time=time_vector)
 
