@@ -158,12 +158,11 @@ def rototrans_from_markers(
 
     rt = np.zeros((4, 4, origin.time.size))
     rt[3, 3, :] = 1
-    rt = caller(rt)
     rt[:3, 0, :] = x / np.linalg.norm(x, axis=0)
     rt[:3, 1, :] = y / np.linalg.norm(y, axis=0)
     rt[:3, 2, :] = z / np.linalg.norm(z, axis=0)
-    rt.meca.translation = origin
-    return rt
+    rt[:3, 3:, :] = origin[:3]
+    return caller(rt)
 
 
 def rototrans_from_transposed_rototrans(
@@ -174,7 +173,7 @@ def rototrans_from_transposed_rototrans(
     rt_t = caller(rt_t)
 
     # the rotation part is just the transposed of the rotation
-    rt_t.meca.rotation = rt.meca.rotation.transpose("col", "row", "time")
+    rt_t.meca.rotation = rt.meca.rotation.transpose("col", "row", "time").values
 
     # the translation part is "- rt_t * translation"
     rt_t.meca.translation = np.einsum(

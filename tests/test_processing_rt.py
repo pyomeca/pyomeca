@@ -259,6 +259,18 @@ def test_rt_transpose():
     np.testing.assert_array_almost_equal(rt_t, rt_t_expected, decimal=10)
 
 
+def test_rt_transpose_is_inverse():
+    angles = Angles(np.array([0.1, 0.2, 0.3]).reshape(3, 1, 1))
+    translations = Angles(np.array([1.0, 2.0, 3.0]).reshape(3, 1, 1))
+    rt = Rototrans.from_euler_angles(angles, "xyz", translations)
+
+    rt_t = Rototrans.from_transposed_rototrans(rt)
+
+    np.testing.assert_array_almost_equal(
+        rt_t.isel(time=0), np.linalg.inv(rt.isel(time=0))
+    )
+
+
 def test_average_rt():
     seq = "xyz"
     angles_size = (3, 1, 100)
