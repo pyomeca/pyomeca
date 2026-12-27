@@ -146,14 +146,22 @@ def read_sto_or_mot(
     caller: Callable,
     filename: Union[str, Path],
     end_header: Optional[int] = None,
+    first_row: int = 0,
+    skip_rows: Optional[List[int]] = None,
     **kwargs,
 ):
     if end_header is None:
         end_header = find_end_header_in_opensim_file(filename)
 
+    header = end_header + 1
+    if skip_rows is None:
+        skip_rows = range(header + 1, first_row)
+
     data = caller.from_csv(
         filename,
-        header=end_header + 1,
+        # pandas does not count empty lines in `header`, so skip by line number
+        header=0,
+        skip_rows=[*range(header), *skip_rows],
         first_column=0,
         time_column=0,
         **kwargs,

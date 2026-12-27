@@ -16,7 +16,7 @@ def find_end_header_in_opensim_file(filename: str, end_header: Optional[int] = N
     with open(filename, "rt") as f:
         reader = csv.reader(f)
         for idx, row in enumerate(reader):
-            if row[0] == "endheader":
+            if row and row[0] == "endheader":
                 end_header = idx
                 break
     if end_header is None:
