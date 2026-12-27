@@ -13,29 +13,29 @@ def angles_from_rototrans(
         angles = caller(np.ndarray(shape=(len(angle_sequence), 1, rt.time.size)))
 
     if angle_sequence == "x":
-        angles[0, :, :] = np.arcsin(rt[2, 1, :])
+        angles[0, :, :] = np.arctan2(rt[2, 1, :], rt[2, 2, :])
     elif angle_sequence == "y":
-        angles[0, :, :] = np.arcsin(rt[0, 2, :])
+        angles[0, :, :] = np.arctan2(rt[0, 2, :], rt[2, 2, :])
     elif angle_sequence == "z":
-        angles[0, :, :] = np.arcsin(rt[1, 0, :])
+        angles[0, :, :] = np.arctan2(rt[1, 0, :], rt[0, 0, :])
     elif angle_sequence == "xy":
-        angles[0, :, :] = np.arcsin(rt[2, 1, :])
-        angles[1, :, :] = np.arcsin(rt[0, 2, :])
+        angles[0, :, :] = np.arctan2(rt[2, 1, :], rt[1, 1, :])
+        angles[1, :, :] = np.arctan2(rt[0, 2, :], rt[0, 0, :])
     elif angle_sequence == "xz":
-        angles[0, :, :] = -np.arcsin(rt[1, 2, :])
-        angles[1, :, :] = -np.arcsin(rt[0, 1, :])
+        angles[0, :, :] = np.arctan2(-rt[1, 2, :], rt[2, 2, :])
+        angles[1, :, :] = np.arctan2(-rt[0, 1, :], rt[0, 0, :])
     elif angle_sequence == "yx":
-        angles[0, :, :] = -np.arcsin(rt[2, 0, :])
-        angles[1, :, :] = -np.arcsin(rt[1, 2, :])
+        angles[0, :, :] = np.arctan2(-rt[2, 0, :], rt[0, 0, :])
+        angles[1, :, :] = np.arctan2(-rt[1, 2, :], rt[1, 1, :])
     elif angle_sequence == "yz":
-        angles[0, :, :] = np.arcsin(rt[0, 2, :])
-        angles[1, :, :] = np.arcsin(rt[1, 0, :])
+        angles[0, :, :] = np.arctan2(rt[0, 2, :], rt[2, 2, :])
+        angles[1, :, :] = np.arctan2(rt[1, 0, :], rt[1, 1, :])
     elif angle_sequence == "zx":
-        angles[0, :, :] = np.arcsin(rt[1, 0, :])
-        angles[1, :, :] = np.arcsin(rt[2, 1, :])
+        angles[0, :, :] = np.arctan2(rt[1, 0, :], rt[0, 0, :])
+        angles[1, :, :] = np.arctan2(rt[2, 1, :], rt[2, 2, :])
     elif angle_sequence == "zy":
-        angles[0, :, :] = -np.arcsin(rt[0, 1, :])
-        angles[1, :, :] = -np.arcsin(rt[2, 0, :])
+        angles[0, :, :] = np.arctan2(-rt[0, 1, :], rt[1, 1, :])
+        angles[1, :, :] = np.arctan2(-rt[2, 0, :], rt[2, 2, :])
     elif angle_sequence == "xyz":
         angles[0, :, :] = np.arctan2(-rt[1, 2, :], rt[2, 2, :])
         angles[1, :, :] = np.arcsin(rt[0, 2, :])
