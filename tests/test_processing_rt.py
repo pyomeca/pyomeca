@@ -28,6 +28,29 @@ def test_euler2rot_rot2euleur(seq, angles=ANGLES, epsilon=EPSILON):
     np.testing.assert_array_less((a - angles_to_test).meca.abs().sum(), epsilon)
 
 
+@pytest.mark.parametrize("seq", [seq for seq in SEQ if len(seq) < 3])
+def test_euler2rot_rot2euler_beyond_90_degrees(seq):
+    first = np.deg2rad([0, 60, 90, 120, 150, -120, -170])
+    second = np.deg2rad([-120, 170, 100, 20, -90, 135, 95])
+    angles = Angles(np.array([first, second])[: len(seq), np.newaxis, :])
+    rt = Rototrans.from_euler_angles(angles=angles, angle_sequence=seq)
+    np.testing.assert_allclose(
+        Angles.from_rototrans(rt=rt, angle_sequence=seq), angles, atol=1e-12
+    )
+
+
+def test_angle_from_known_120_degrees_rotation():
+    # 120 degrees around x: cos = -1/2 and sin = sqrt(3)/2
+    c, s = -0.5, np.sqrt(3) / 2
+    rt = Rototrans(
+        np.array([[1, 0, 0, 0], [0, c, -s, 0], [0, s, c, 0], [0, 0, 0, 1]])[
+            ..., np.newaxis
+        ]
+    )
+    angle = Angles.from_rototrans(rt=rt, angle_sequence="x")
+    np.testing.assert_allclose(np.rad2deg(angle).item(), 120)
+
+
 def test_zyzz_does_not_change_the_input():
     angles = Angles(np.random.rand(3, 1, 10))
     expected = angles.values.copy()
